@@ -16,9 +16,11 @@
 //!   WEBHOOK_TOKEN      shared secret for the HTTP API (required)
 //!   VECTOR_WHITELIST  comma-separated npubs whose direct invites are auto-accepted
 //!                     (empty: invites stay parked, join with /join instead)
-//!   VECTOR_DATA_DIR   where the SDK keeps its database (default /data)
-//!   WEBHOOK_LISTEN     listen address (default 0.0.0.0:8787; only publish it on a
-//!                     private Docker network, never to the internet)
+//!   VECTOR_DATA_DIR   where the SDK keeps its database (default ./vector-data;
+//!                     the Docker image sets /data)
+//!   WEBHOOK_LISTEN    listen address (default 127.0.0.1:8787; the Docker image sets
+//!                     0.0.0.0:8787 so other containers can reach it. Never expose it
+//!                     to the internet)
 
 use std::sync::Arc;
 
@@ -145,8 +147,8 @@ async fn shutdown_signal() {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let nsec = env("VECTOR_NSEC").ok_or("VECTOR_NSEC is required (the bot's own nsec)")?;
     let token = env("WEBHOOK_TOKEN").ok_or("WEBHOOK_TOKEN is required")?;
-    let listen = env("WEBHOOK_LISTEN").unwrap_or_else(|| "0.0.0.0:8787".into());
-    let data_dir = env("VECTOR_DATA_DIR").unwrap_or_else(|| "/data".into());
+    let listen = env("WEBHOOK_LISTEN").unwrap_or_else(|| "127.0.0.1:8787".into());
+    let data_dir = env("VECTOR_DATA_DIR").unwrap_or_else(|| "./vector-data".into());
     let whitelist: Vec<String> = env("VECTOR_WHITELIST")
         .unwrap_or_default()
         .split(',')

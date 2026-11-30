@@ -18,7 +18,8 @@ RUN apt-get update \
  && useradd --system --uid 10001 --create-home --home-dir /data vector
 COPY --from=build /src/target/release/webhooks-for-vector-messenger /usr/local/bin/webhooks-for-vector-messenger
 USER vector
-ENV VECTOR_DATA_DIR=/data
+ENV VECTOR_DATA_DIR=/data \
+    WEBHOOK_LISTEN=0.0.0.0:8787
 VOLUME /data
 EXPOSE 8787
 ENTRYPOINT ["/usr/local/bin/webhooks-for-vector-messenger"]
