@@ -29,7 +29,7 @@ All endpoints except `/health` need `Authorization: Bearer $WEBHOOK_TOKEN`.
 | `VECTOR_DATA_DIR` | SDK database location. Default `/data`. |
 | `WEBHOOK_LISTEN` | Listen address. Default `0.0.0.0:8787`. |
 
-## Run (Docker Compose, next to n8n)
+## Run (Docker Compose)
 
 Images are built for `linux/arm64` by GitHub Actions and published to GHCR.
 
