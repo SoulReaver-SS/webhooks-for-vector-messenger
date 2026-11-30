@@ -8,7 +8,8 @@ RUN mkdir src && echo 'fn main() {}' > src/main.rs \
  && rm -rf src target/release/webhooks-for-vector-messenger target/release/deps/webhooks_for_vector_messenger-*
 
 COPY src ./src
-RUN cargo build --release --locked
+# touch: copied sources keep their old mtimes, which cargo would take as already built.
+RUN touch src/main.rs && cargo build --release --locked
 
 FROM debian:bookworm-slim
 RUN apt-get update \
