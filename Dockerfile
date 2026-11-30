@@ -5,7 +5,7 @@ WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 RUN mkdir src && echo 'fn main() {}' > src/main.rs \
  && cargo build --release --locked \
- && rm -rf src target/release/vector-webhook target/release/deps/vector_webhook-*
+ && rm -rf src target/release/webhooks-for-vector-messenger target/release/deps/webhooks_for_vector_messenger-*
 
 COPY src ./src
 RUN cargo build --release --locked
@@ -15,9 +15,9 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --system --uid 10001 --create-home --home-dir /data vector
-COPY --from=build /src/target/release/vector-webhook /usr/local/bin/vector-webhook
+COPY --from=build /src/target/release/webhooks-for-vector-messenger /usr/local/bin/webhooks-for-vector-messenger
 USER vector
 ENV VECTOR_DATA_DIR=/data
 VOLUME /data
 EXPOSE 8787
-ENTRYPOINT ["/usr/local/bin/vector-webhook"]
+ENTRYPOINT ["/usr/local/bin/webhooks-for-vector-messenger"]

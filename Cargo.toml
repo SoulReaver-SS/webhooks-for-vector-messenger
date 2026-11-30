@@ -1,9 +1,9 @@
 [package]
-name = "vector-webhook"
+name = "webhooks-for-vector-messenger"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Incoming webhooks for Vector: post to Vector Community channels and DMs over HTTP"
+description = "Incoming webhooks for Vector Messenger: post to Vector Community channels and DMs over HTTP"
 
 [dependencies]
 axum = "0.8.9"

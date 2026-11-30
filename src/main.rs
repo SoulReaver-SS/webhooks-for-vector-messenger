@@ -1,4 +1,4 @@
-//! vector-webhook: incoming webhooks for Vector.
+//! webhooks-for-vector-messenger: incoming webhooks for Vector Messenger.
 //!
 //! Lets anything that can make an HTTP request (n8n, curl, a cron script) post
 //! into a Vector community channel or DM without speaking Concord itself. The
@@ -160,7 +160,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let bot = builder.build().await?;
 
-    println!("vector-webhook online as {}", bot.npub());
+    println!("webhooks-for-vector-messenger online as {}", bot.npub());
     println!("auto-accepting invites from {} npub(s)", whitelist.len());
     for c in bot.communities().await {
         println!("  member of {} ({})", c.name().await, c.id());

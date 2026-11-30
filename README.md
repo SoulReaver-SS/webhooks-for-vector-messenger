@@ -1,6 +1,6 @@
-# vector-webhook
+# webhooks-for-vector-messenger
 
-Incoming webhooks for [Vector](https://vectorapp.io), like Discord's: an HTTP POST comes in and
+Incoming webhooks for [Vector Messenger](https://vectorapp.io), like Discord's: an HTTP POST comes in and
 gets posted to a Vector Community channel or DM by a bot. Anything that can make an HTTP request
 (n8n, curl, cron) can post to Vector without speaking Concord itself. The
 [Vector SDK](https://docs.rs/vector_sdk) does the real work: identity, joining, key changes,
@@ -35,19 +35,19 @@ Images are built for `linux/arm64` by GitHub Actions and published to GHCR.
 
 ```yaml
 services:
-  vector-webhook:
-    image: ghcr.io/soulreaver-ss/vector-webhook:latest
+  vector-webhooks:
+    image: ghcr.io/soulreaver-ss/webhooks-for-vector-messenger:latest
     restart: unless-stopped
-    env_file: ./vector-webhook.env
+    env_file: ./vector-webhooks.env
     volumes:
-      - vector-webhook-data:/data
+      - vector-webhooks-data:/data
     # No ports: only containers on this Compose network can reach it.
 
 volumes:
-  vector-webhook-data:
+  vector-webhooks-data:
 ```
 
-`vector-webhook.env`:
+`vector-webhooks.env`:
 
 ```sh
 VECTOR_NSEC=nsec1...
@@ -55,7 +55,7 @@ WEBHOOK_TOKEN=...
 VECTOR_WHITELIST=npub1...
 ```
 
-From n8n, POST to `http://vector-webhook:8787/send` with a Header Auth credential
+From n8n, POST to `http://vector-webhooks:8787/send` with a Header Auth credential
 (`Authorization` = `Bearer <token>`).
 
 Do not publish port 8787 to the host or the internet: anyone holding the token can post as the bot.
@@ -69,3 +69,8 @@ community keys.
 ## License
 
 MIT
+
+---
+
+An independent community project, not affiliated with or endorsed by Vector Privacy.
+Vector Privacy and the Vector logo are trademarks of Formless Labs.
